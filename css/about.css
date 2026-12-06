@@ -1,0 +1,17 @@
+.about__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(40px, 7vh, 72px); align-content: center; padding: clamp(120px, 17vh, 170px) var(--pad) clamp(72px, 11vh, 120px); }
+.about__title { grid-column: 1 / 11; font-size: var(--fs-h1); }
+.about__body { grid-column: 6 / 13; display: grid; gap: 22px; max-width: 640px; }
+.about__body p { color: var(--ink-soft); }
+.about__lead { font-size: clamp(20px, 1.9vw, 27px) !important; line-height: 1.45; color: var(--ink) !important; }
+.about__cta { justify-self: start; margin-top: 6px; }
+.about__notes { grid-column: 1 / 5; grid-row: 2; align-self: start; display: grid; gap: 22px; }
+.about__notes li { font-family: var(--font-display); font-size: clamp(24px, 2.3vw, 32px); line-height: 1.1; letter-spacing: -.01em; padding-left: 18px; border-left: 2px solid var(--signal); max-width: 20ch; }
+
+.u { background: none; color: inherit; background-image: linear-gradient(var(--signal), var(--signal)); background-repeat: no-repeat; background-size: 0 3px; background-position: 0 94%; padding-bottom: 2px; transition: background-size .9s var(--ease) .25s; }
+.u.is-in { background-size: 100% 3px; }
+@media (prefers-reduced-motion: reduce) { .u { background-size: 100% 3px; transition: none; } }
+
+@media (max-width: 900px) {
+  .about__title, .about__body, .about__notes { grid-column: 1 / -1; grid-row: auto; }
+  .about__notes li { max-width: none; }
+}

@@ -1,0 +1,32 @@
+/* Cursor: a small diamond with a ring that takes on a job over interactive things. */
+.cursor { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; display: none; }
+.has-cursor .cursor { display: block; }
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor label { cursor: none; }
+.has-cursor input, .has-cursor textarea { cursor: text; }
+.cursor__dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; background: var(--signal); transform: rotate(45deg); transition: transform .2s var(--ease), opacity .2s; }
+.cursor__ring { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1.5px solid #fff; mix-blend-mode: difference; border-radius: 50%; display: grid; place-items: center; transition: width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), background .3s, border-color .3s, opacity .2s; }
+.cursor__label { font: 600 13px/1 var(--font-ui); color: #fff; opacity: 0; transition: opacity .2s; }
+.cursor.is-view .cursor__ring, .cursor.is-open .cursor__ring { width: 78px; height: 78px; margin: -39px 0 0 -39px; mix-blend-mode: normal; background: var(--signal); border-color: var(--signal); }
+.cursor.is-open .cursor__ring { background: var(--archive); border-color: var(--archive); }
+.cursor.is-open .cursor__label { color: var(--carbon); }
+.cursor.is-view .cursor__label, .cursor.is-open .cursor__label { opacity: 1; }
+.cursor.is-view .cursor__dot, .cursor.is-open .cursor__dot { opacity: 0; }
+.cursor.is-down .cursor__dot { transform: rotate(45deg) scale(1.7); }
+.cursor.is-down .cursor__ring { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.cursor.is-link .cursor__ring { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.cursor.is-text { opacity: 0; }
+.cursor.is-hidden { opacity: 0; }
+
+/* Page ruler with a paper plane that rides scroll progress. */
+.ruler { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 80; width: 46px; height: min(56vh, 460px); border-radius: 23px; background: var(--nav-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow-nav); display: none; transition: opacity .4s; }
+@media (min-width: 1100px) { .ruler { display: block; } }
+.ruler.is-hidden { opacity: 0; pointer-events: none; }
+.ruler__rail { position: absolute; left: 0; right: 0; top: 22px; bottom: 22px; }
+.ruler__rail::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tick { all: unset; position: absolute; left: 0; right: 0; height: 18px; margin-top: -9px; cursor: pointer; display: block; }
+.tick::before { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; background: var(--ink-soft); transition: width .25s var(--ease), margin .25s var(--ease), background .25s; }
+.tick:hover::before, .tick.is-active::before { width: 18px; margin-left: -9px; background: var(--ink); }
+.tick__label { position: absolute; right: calc(100% + 14px); top: 50%; transform: translateY(-50%) translateX(6px); white-space: nowrap; padding: 6px 10px; border-radius: 6px; background: var(--carbon); color: var(--archive); font: 400 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
+.tick:hover .tick__label, .tick:focus-visible .tick__label { opacity: 1; transform: translateY(-50%); }
+.tick:focus-visible { outline: 2px solid var(--signal-lift); outline-offset: 0; border-radius: 4px; }
+.ruler__plane { position: absolute; left: 50%; top: 0; color: var(--ink); pointer-events: none; will-change: transform; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }

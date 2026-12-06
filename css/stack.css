@@ -1,0 +1,13 @@
+/* Stacked pages. Sections stay in normal document flow; stack.js adds the pin,
+   the rising corners and the receding scale on desktop. Everything below is the
+   static baseline that mobile and reduced-motion users get. */
+.sheet__inner { position: relative; min-height: 100svh; }
+.sheet__shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 20; border-radius: inherit; }
+
+main > .sheet + .sheet { border-radius: var(--sheet-radius) var(--sheet-radius) 0 0; z-index: 1; }
+
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  main > .sheet + .sheet { margin-top: calc(var(--sheet-radius) * -1); }
+  main > .sheet { padding-bottom: 0; }
+  main > .sheet:not(:last-child) .sheet__inner { padding-bottom: calc(var(--sheet-radius) + 48px) !important; }
+}

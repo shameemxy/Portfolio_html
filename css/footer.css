@@ -1,0 +1,23 @@
+.footer { --sheet-bg: var(--carbon); --sheet-ink: var(--archive); }
+.footer__inner { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(32px, 5vh, 56px) var(--pad) clamp(28px, 5vh, 48px); min-height: 100svh; }
+.footer__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer__brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+.footer__time { color: #c9c8c2; }
+.footer__statement { font-family: var(--font-display); font-size: clamp(52px, 11vw, 80px); line-height: .9; letter-spacing: -.025em; margin: clamp(16px, 4vh, 40px) 0 0; }
+.footer__flight { width: 100%; height: auto; max-height: 30vh; color: var(--archive); overflow: visible; }
+.footer__cols { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: 32px; border-top: 1px solid rgba(240,238,232,.18); padding-top: 32px; }
+.footer__cols > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.footer__cols h4 { color: var(--signal-lift); margin-bottom: 10px; font-weight: 400; }
+.footer__cols a { font-weight: 600; font-size: 16px; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.footer__cols a:hover { border-color: var(--signal-lift); }
+.footer__end { align-items: flex-end !important; gap: 18px !important; }
+.footer__end p { color: #a7a9b1; text-align: right; }
+.footer__top-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; padding: 12px 0; }
+.footer__top-btn svg { transition: transform .3s var(--ease); }
+.footer__top-btn:hover svg { transform: translateY(-8px) rotate(-90deg) !important; }
+.footer__top-btn:focus-visible { outline: 2px solid var(--signal-lift); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .footer__cols { grid-template-columns: 1fr; }
+  .footer__end { align-items: flex-start !important; } .footer__end p { text-align: left; }
+  .footer__flight { max-height: 22vh; }
+}

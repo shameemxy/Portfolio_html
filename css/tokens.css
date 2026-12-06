@@ -1,0 +1,51 @@
+/* Design tokens. Brand colours are constant; surfaces swap with the theme. */
+:root {
+  --archive: #F0EEE8;
+  --carbon: #111216;
+  --signal: #3157D5;
+  --signal-lift: #8fa6f2;
+
+  --font-display: 'Silver Editorial', 'Times New Roman', serif;
+  --font-ui: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  --fs-display: clamp(44px, 14vw, 176px);
+  --fs-h1: clamp(44px, 8.4vw, 124px);
+  --fs-h2: clamp(40px, 5.4vw, 80px);
+  --fs-h3: clamp(26px, 3vw, 40px);
+  --fs-lead: clamp(18px, 1.5vw, 22px);
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-mono: 12px;
+  --lh-tight: 1.02;
+  --lh-body: 1.6;
+
+  --pad: clamp(24px, 6.7vw, 96px);
+  --sheet-radius: clamp(28px, 4vw, 56px);
+  --ease: cubic-bezier(.22, .8, .2, 1);
+
+  color-scheme: light;
+  --bg: var(--archive);
+  --bg-2: #E6E3D9;
+  --ink: var(--carbon);
+  --ink-soft: #4a4c54;
+  --line: rgba(17, 18, 22, .18);
+  --accent: var(--signal);
+  --nav-bg: rgba(247, 246, 241, .8);
+  --nav-ink: #3b3d45;
+  --nav-on: rgba(17, 18, 22, .08);
+  --shadow-nav: inset 0 1px 0 #fff, 0 1px 2px rgba(17,18,22,.14), 0 10px 24px rgba(17,18,22,.12), 0 32px 64px rgba(17,18,22,.14);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--carbon);
+  --bg-2: #191B22;
+  --ink: var(--archive);
+  --ink-soft: #c1c0bb;
+  --line: rgba(240, 238, 232, .18);
+  --accent: var(--signal-lift);
+  --nav-bg: rgba(28, 30, 38, .8);
+  --nav-ink: #c9c8c2;
+  --nav-on: rgba(240, 238, 232, .1);
+  --shadow-nav: inset 0 1px 0 rgba(255,255,255,.09), 0 1px 2px rgba(0,0,0,.5), 0 10px 24px rgba(0,0,0,.38), 0 32px 64px rgba(0,0,0,.4);
+}
